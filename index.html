@@ -5,115 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Backend and full-stack projects by renfengyi19." />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23ffcf3f' stroke='%23291a3a' stroke-width='2'/></svg>"
+    />
+    <link
+      rel="preload"
+      href="fonts/bricolage-grotesque.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="main.js"></script>
     <title>renfengyi19: projects</title>
-    <style>
-      :root {
-        color-scheme: light dark;
-        --text: light-dark(#1b1b1f, #ececf0);
-        --muted: light-dark(#5a5b66, #a5a6b3);
-        --line: light-dark(#d5d6de, #3a3b45);
-        --link: light-dark(#1f4fbf, #8fb2ff);
-        font:
-          17px/1.55 system-ui,
-          sans-serif;
-        color: var(--text);
-        background: light-dark(#fff, #16161a);
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        max-width: 64rem;
-        margin: 0 auto;
-        padding: clamp(1.25rem, 5vw, 4rem);
-      }
-      h1,
-      h2,
-      h3,
-      p {
-        margin: 0;
-      }
-      h1 {
-        font-size: clamp(2rem, 6vw, 3rem);
-        line-height: 1.1;
-        letter-spacing: -0.035em;
-      }
-      h2 {
-        margin: 4rem 0 1.5rem;
-        font-size: 1.5rem;
-        letter-spacing: -0.02em;
-      }
-      h3 {
-        font-size: 1.2rem;
-      }
-      p {
-        max-width: 38rem;
-      }
-      h1 + p {
-        margin: 1rem 0;
-      }
-      a {
-        color: var(--link);
-      }
-      a:focus-visible {
-        outline: 2px solid var(--link);
-        outline-offset: 3px;
-      }
-      .demos {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-        gap: 2.5rem 2rem;
-      }
-      .demos article,
-      .libraries article {
-        display: grid;
-        align-content: start;
-        gap: 0.5rem;
-      }
-      img {
-        display: block;
-        width: 100%;
-        height: auto;
-        border: 1px solid var(--line);
-        border-radius: 6px;
-      }
-      .links {
-        display: flex;
-        gap: 1.25rem;
-      }
-      .tools {
-        font-size: 0.9rem;
-        color: var(--muted);
-      }
-      .libraries article {
-        padding: 1.5rem 0;
-        border-top: 1px solid var(--line);
-      }
-      @media (min-width: 44rem) {
-        .libraries article {
-          grid-template-columns: 11rem 1fr;
-          column-gap: 2rem;
-        }
-        .libraries article > :not(h3) {
-          grid-column: 2;
-        }
-      }
-    </style>
   </head>
   <body>
-    <main>
-      <h1>renfengyi19</h1>
-      <p>
-        Small, complete projects in backend, distributed systems and full-stack development. Each
-        README explains the design, how it is tested, and what it does not do.
-      </p>
-      <p><a href="https://github.com/renfengyi19">GitHub profile</a></p>
+    <header class="hero">
+      <div class="hero-text">
+        <h1 id="name">renfengyi19</h1>
+        <p>
+          I build small, complete systems and then try to break them. You can break this one too.
+        </p>
+        <p><a href="https://github.com/renfengyi19">GitHub profile</a></p>
+      </div>
+      <section class="cluster" aria-label="Interactive Raft cluster">
+        <canvas id="cluster" aria-hidden="true"></canvas>
+        <p id="cluster-status" role="status">Starting five servers…</p>
+        <div class="controls">
+          <button id="crash-leader">Crash the leader</button>
+          <button id="restart-all">Restart all</button>
+          <button id="pause">Pause</button>
+        </div>
+        <p class="hint">
+          Click any server to crash or restart it. They need three of five to agree on a leader.
+        </p>
+      </section>
+    </header>
 
+    <main>
       <h2>Full-stack, with live demos</h2>
       <div class="demos">
-        <article>
-          <a href="/syncboard/" aria-label="Open the syncboard demo">
+        <article class="reveal">
+          <a class="shot" href="/syncboard/" aria-label="Open the syncboard demo">
             <img
               src="syncboard.png"
               width="1200"
@@ -132,13 +66,13 @@
             <a href="https://github.com/renfengyi19/syncboard">Source</a>
           </p>
         </article>
-        <article>
-          <a href="/flagdeck/" aria-label="Open the flagdeck demo">
+        <article class="reveal">
+          <a class="shot" href="/flagdeck/" aria-label="Open the flagdeck demo">
             <img
               src="flagdeck.png"
               width="1200"
               height="750"
-              alt="A feature flag editor showing which of 100 sample users get the feature"
+              alt="A feature flag editor with targeting rules and a rollout slider"
             />
           </a>
           <h3>flagdeck</h3>
@@ -155,32 +89,60 @@
       </div>
 
       <h2>Backend and distributed systems</h2>
-      <div class="libraries">
-        <article>
-          <h3><a href="https://github.com/renfengyi19/raftsim">raftsim</a></h3>
+      <article class="system reveal">
+        <div>
+          <h3>raftsim</h3>
           <p>
-            The Raft consensus algorithm, tested in a simulator that crashes nodes, splits the
+            The Raft consensus algorithm, tested in a simulator that crashes servers, splits the
             network and loses messages. Any failure can be replayed from its seed.
           </p>
           <p class="tools">Python</p>
-        </article>
-        <article>
-          <h3><a href="https://github.com/renfengyi19/logkv">logkv</a></h3>
+          <p class="links"><a href="https://github.com/renfengyi19/raftsim">Source</a></p>
+        </div>
+        <p class="aside">
+          The cluster at the top of this page is a simplified version of it, rewritten in
+          JavaScript.
+        </p>
+      </article>
+
+      <article class="system reveal">
+        <div>
+          <h3>logkv</h3>
           <p>
-            A key-value store that recovers from crashes and detects corruption. Tested by cutting
-            its log at every byte.
+            A key-value store that recovers from crashes and detects corruption. Its tests cut the
+            log at every single byte and check what survives.
           </p>
           <p class="tools">Python</p>
-        </article>
-        <article>
-          <h3><a href="https://github.com/renfengyi19/leasequeue">leasequeue</a></h3>
+          <p class="links"><a href="https://github.com/renfengyi19/logkv">Source</a></p>
+        </div>
+        <div class="toy">
+          <div id="log" class="log" aria-hidden="true"></div>
+          <label>Lose power here <input id="cut" type="range" min="0" max="48" value="31" /></label>
+          <p id="log-status" role="status"></p>
+        </div>
+      </article>
+
+      <article class="system reveal">
+        <div>
+          <h3>leasequeue</h3>
           <p>
-            A background job queue that loses nothing when a worker dies, with retries and a list of
-            jobs that kept failing.
+            A background job queue that loses nothing when a worker dies. Its job is handed to
+            another worker once its lease runs out.
           </p>
           <p class="tools">Python, SQLite</p>
-        </article>
-      </div>
+          <p class="links"><a href="https://github.com/renfengyi19/leasequeue">Source</a></p>
+        </div>
+        <div class="toy">
+          <ul id="workers" class="workers"></ul>
+          <button id="kill-worker">Kill a busy worker</button>
+          <p id="queue-status" role="status">Every job finishes, even when its worker does not.</p>
+        </div>
+      </article>
     </main>
+
+    <footer>
+      Plain HTML, CSS and JavaScript, with no frameworks.
+      <a href="https://github.com/renfengyi19/renfengyi19.github.io">Source of this page</a>
+    </footer>
   </body>
 </html>
