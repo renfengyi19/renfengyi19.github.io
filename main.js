@@ -10,6 +10,7 @@ startQueue({ paused: reducedMotion });
 if (!reducedMotion && matchMedia('(hover: hover)').matches) {
   swellHeading(document.getElementById('name'));
   for (const shot of document.querySelectorAll('.shot')) tilt(shot);
+  for (const card of document.querySelectorAll('.card')) spotlight(card);
 }
 
 /** Letters get bolder as the pointer comes near, using the font's variable weight. */
@@ -49,5 +50,14 @@ function tilt(element) {
   element.addEventListener('pointerleave', () => {
     element.style.removeProperty('--x');
     element.style.removeProperty('--y');
+  });
+}
+
+/** Tells a card where the pointer is, so that its glow can follow. */
+function spotlight(card) {
+  card.addEventListener('pointermove', (event) => {
+    const box = card.getBoundingClientRect();
+    card.style.setProperty('--px', `${event.clientX - box.left}px`);
+    card.style.setProperty('--py', `${event.clientY - box.top}px`);
   });
 }

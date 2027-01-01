@@ -16,20 +16,42 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=2" />
+    <link rel="stylesheet" href="styles.css?v=3" />
     <script type="module" src="main.js"></script>
     <title>Fengyi Ren: projects</title>
   </head>
   <body>
-    <header class="hero">
+    <div class="progress" aria-hidden="true"></div>
+    <nav class="top" aria-label="Sections">
+      <a class="mark" href="#top"><span aria-hidden="true"></span>Fengyi Ren</a>
+      <div class="top-links">
+        <a href="#demos">Demos</a>
+        <a href="#systems">Systems</a>
+        <a href="#fun">Fun</a>
+        <a class="pill" href="https://github.com/renfengyi19">GitHub</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero-text">
+        <p class="kicker">Backend and full-stack projects</p>
         <h1 id="name">Fengyi Ren</h1>
-        <p>
+        <p class="lede">
           I build small, complete systems and then try to break them. You can break this one too.
         </p>
-        <p><a href="https://github.com/renfengyi19">GitHub profile</a></p>
+        <p class="actions">
+          <a class="button primary" href="#demos">See the projects</a>
+          <a class="button" href="https://github.com/renfengyi19">GitHub profile</a>
+        </p>
+        <ul class="facts">
+          <li><b>6</b> projects</li>
+          <li><b>2</b> live demos</li>
+          <li><b>0</b> frameworks on this page</li>
+        </ul>
       </div>
       <section class="cluster" aria-label="Interactive Raft cluster">
+        <p class="panel-title" aria-hidden="true"><span></span>A Raft cluster of five servers</p>
         <canvas id="cluster" aria-hidden="true"></canvas>
         <p id="cluster-status" role="status">Starting five servers…</p>
         <div class="controls">
@@ -43,44 +65,71 @@
       </section>
     </header>
 
+    <div class="ticker" aria-hidden="true">
+      <div>
+        <span>Raft consensus</span><span>CRDT sync</span><span>Crash recovery</span
+        ><span>Leases and fencing tokens</span><span>Gradual rollouts</span
+        ><span>Deterministic simulation</span><span>Checksums</span><span>Offline first</span
+        ><span>Raft consensus</span><span>CRDT sync</span><span>Crash recovery</span
+        ><span>Leases and fencing tokens</span><span>Gradual rollouts</span
+        ><span>Deterministic simulation</span><span>Checksums</span><span>Offline first</span>
+      </div>
+    </div>
+
     <main>
-      <h2>Full-stack, with live demos</h2>
+      <div class="section-head" id="demos">
+        <p class="number">01</p>
+        <h2>Full-stack, with live demos</h2>
+        <p>Both are one click away, with nothing to install.</p>
+      </div>
       <div class="demos">
-        <article class="reveal">
+        <article class="card reveal">
           <a class="shot" href="/syncboard/" aria-label="Open the syncboard demo">
-            <img
-              src="syncboard.png"
-              width="1200"
-              height="750"
-              alt="Two task boards side by side, each with its own online switch"
-            />
+            <span class="frame"
+              ><img
+                src="syncboard.png"
+                width="1200"
+                height="750"
+                alt="Two task boards side by side, each with its own online switch"
+            /></span>
           </a>
           <h3>syncboard</h3>
           <p>
             A collaborative task board that works offline. People can edit while disconnected, and
             their changes merge when they return.
           </p>
-          <p class="tools">TypeScript, React, WebSockets, SQLite</p>
+          <ul class="tools">
+            <li>TypeScript</li>
+            <li>React</li>
+            <li>WebSockets</li>
+            <li>SQLite</li>
+          </ul>
           <p class="links">
             <a href="/syncboard/">Live demo</a>
             <a href="https://github.com/renfengyi19/syncboard">Source</a>
           </p>
         </article>
-        <article class="reveal">
+        <article class="card reveal">
           <a class="shot" href="/flagdeck/" aria-label="Open the flagdeck demo">
-            <img
-              src="flagdeck.png"
-              width="1200"
-              height="750"
-              alt="A feature flag editor with targeting rules and a rollout slider"
-            />
+            <span class="frame"
+              ><img
+                src="flagdeck.png"
+                width="1200"
+                height="750"
+                alt="A feature flag editor with targeting rules and a rollout slider"
+            /></span>
           </a>
           <h3>flagdeck</h3>
           <p>
             A feature-flag service with targeting rules, gradual rollouts, a change history, and
             protection against overwriting a colleague’s edit.
           </p>
-          <p class="tools">TypeScript, React, REST, SQLite</p>
+          <ul class="tools">
+            <li>TypeScript</li>
+            <li>React</li>
+            <li>REST</li>
+            <li>SQLite</li>
+          </ul>
           <p class="links">
             <a href="/flagdeck/">Live demo</a>
             <a href="https://github.com/renfengyi19/flagdeck">Source</a>
@@ -88,31 +137,39 @@
         </article>
       </div>
 
-      <h2>Backend and distributed systems</h2>
-      <article class="system reveal">
+      <div class="section-head" id="systems">
+        <p class="number">02</p>
+        <h2>Backend and distributed systems</h2>
+        <p>The parts that must not lose data, each with something here to poke at.</p>
+      </div>
+      <article class="card system reveal">
         <div>
           <h3>raftsim</h3>
           <p>
             The Raft consensus algorithm, tested in a simulator that crashes servers, splits the
             network and loses messages. Any failure can be replayed from its seed.
           </p>
-          <p class="tools">Python</p>
+          <ul class="tools">
+            <li>Python</li>
+          </ul>
           <p class="links"><a href="https://github.com/renfengyi19/raftsim">Source</a></p>
         </div>
         <p class="aside">
           The cluster at the top of this page is a simplified version of it, rewritten in
-          JavaScript.
+          JavaScript. <a href="#top">Go and crash its leader.</a>
         </p>
       </article>
 
-      <article class="system reveal">
+      <article class="card system reveal">
         <div>
           <h3>logkv</h3>
           <p>
             A key-value store that recovers from crashes and detects corruption. Its tests cut the
             log at every single byte and check what survives.
           </p>
-          <p class="tools">Python</p>
+          <ul class="tools">
+            <li>Python</li>
+          </ul>
           <p class="links"><a href="https://github.com/renfengyi19/logkv">Source</a></p>
         </div>
         <div class="toy">
@@ -122,14 +179,17 @@
         </div>
       </article>
 
-      <article class="system reveal">
+      <article class="card system reveal">
         <div>
           <h3>leasequeue</h3>
           <p>
             A background job queue that loses nothing when a worker dies. Its job is handed to
             another worker once its lease runs out.
           </p>
-          <p class="tools">Python, SQLite</p>
+          <ul class="tools">
+            <li>Python</li>
+            <li>SQLite</li>
+          </ul>
           <p class="links"><a href="https://github.com/renfengyi19/leasequeue">Source</a></p>
         </div>
         <div class="toy">
@@ -139,17 +199,23 @@
         </div>
       </article>
 
-      <h2>Just for fun</h2>
-      <article class="system reveal">
+      <div class="section-head" id="fun">
+        <p class="number">03</p>
+        <h2>Just for fun</h2>
+      </div>
+      <article class="card system feature reveal">
         <div>
           <h3>Crack the lock</h3>
           <p>
             A 3-digit luggage lock with a forgotten code. Turn the dials and guess, or flip it over
             and work out the answer from the mechanism inside.
           </p>
-          <p class="tools">JavaScript, CSS 3D</p>
+          <ul class="tools">
+            <li>JavaScript</li>
+            <li>CSS 3D</li>
+          </ul>
           <p class="links">
-            <a href="/crack-the-lock/">Play</a>
+            <a class="button primary" href="/crack-the-lock/">Play it</a>
             <a href="https://github.com/renfengyi19/crack-the-lock">Source</a>
           </p>
         </div>
@@ -165,8 +231,12 @@
     </main>
 
     <footer>
-      Plain HTML, CSS and JavaScript, with no frameworks.
-      <a href="https://github.com/renfengyi19/renfengyi19.github.io">Source of this page</a>
+      <p class="sign" aria-hidden="true">Fengyi Ren</p>
+      <p>
+        Plain HTML, CSS and JavaScript, with no frameworks.
+        <a href="https://github.com/renfengyi19/renfengyi19.github.io">Source of this page</a>
+      </p>
+      <p><a href="#top">Back to the top</a></p>
     </footer>
   </body>
 </html>
