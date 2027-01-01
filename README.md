@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript, with no frameworks and no build step. GitHub Pag
 - [`cluster.js`](cluster.js): the Raft cluster at the top, drawn on a canvas. Elections and
   heartbeats are real; log replication is left out.
 - [`toys.js`](toys.js): the logkv and leasequeue demos
-- [`main.js`](main.js): pointer effects
+- [`main.js`](main.js): pointer effects: the heading, the screenshots and the cards all react to it
 
 Motion is off by default for visitors who ask their system for less of it.
 

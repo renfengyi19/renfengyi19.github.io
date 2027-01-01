@@ -232,15 +232,29 @@ function draw(context, cluster, { width, height, points, size }) {
   }
   context.globalAlpha = 1;
 
+  // Each message is a bright head with a tail that fades out behind it.
   for (const { from, to, type, granted, progress } of cluster.messages) {
     const at = (t) => ({
       x: points[from].x + (points[to].x - points[from].x) * t,
       y: points[from].y + (points[to].y - points[from].y) * t,
     });
-    context.strokeStyle = type === 'heartbeat' ? COLORS.sun : COLORS.coral;
-    if (type === 'vote' && !granted) context.strokeStyle = COLORS.dim;
-    context.lineWidth = type === 'heartbeat' ? 3 : 5;
-    line(context, at(Math.max(0, progress - 0.14)), at(progress));
+    let color = type === 'heartbeat' ? COLORS.sun : COLORS.coral;
+    if (type === 'vote' && !granted) color = COLORS.dim;
+    const head = at(progress);
+    const tail = at(Math.max(0, progress - 0.22));
+    const fade = context.createLinearGradient(tail.x, tail.y, head.x, head.y);
+    fade.addColorStop(0, 'transparent');
+    fade.addColorStop(1, color);
+    context.strokeStyle = fade;
+    context.lineWidth = type === 'heartbeat' ? 2.5 : 4;
+    line(context, tail, head);
+    context.fillStyle = color;
+    context.shadowColor = color;
+    context.shadowBlur = 12;
+    context.beginPath();
+    context.arc(head.x, head.y, type === 'heartbeat' ? 3 : 4.5, 0, 2 * Math.PI);
+    context.fill();
+    context.shadowBlur = 0;
   }
 
   cluster.nodes.forEach((node, i) => {
@@ -258,6 +272,17 @@ function draw(context, cluster, { width, height, points, size }) {
       context.stroke();
     }
 
+    if (leads && node.flash > 0) {
+      // A ring spreads out from a server when it wins an election.
+      context.strokeStyle = COLORS.sun;
+      context.lineWidth = 2;
+      context.globalAlpha = node.flash;
+      context.beginPath();
+      context.arc(x, y, radius + (1 - node.flash) * size * 2.2, 0, 2 * Math.PI);
+      context.stroke();
+      context.globalAlpha = 1;
+    }
+
     context.fillStyle = !node.alive
       ? COLORS.night
       : leads
@@ -265,9 +290,14 @@ function draw(context, cluster, { width, height, points, size }) {
         : node.role === 'candidate'
           ? COLORS.coral
           : COLORS.text;
+    if (node.alive) {
+      context.shadowColor = context.fillStyle;
+      context.shadowBlur = leads ? 34 : node.role === 'candidate' ? 22 : 10;
+    }
     context.beginPath();
     context.arc(x, y, radius, 0, 2 * Math.PI);
     context.fill();
+    context.shadowBlur = 0;
     if (!node.alive) {
       context.strokeStyle = COLORS.dim;
       context.lineWidth = 2;
