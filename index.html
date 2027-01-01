@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Backend and full-stack projects by renfengyi19." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>renfengyi19: projects</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --text: light-dark(#1b1b1f, #ececf0);
+        --muted: light-dark(#5a5b66, #a5a6b3);
+        --line: light-dark(#d5d6de, #3a3b45);
+        --link: light-dark(#1f4fbf, #8fb2ff);
+        font:
+          17px/1.55 system-ui,
+          sans-serif;
+        color: var(--text);
+        background: light-dark(#fff, #16161a);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 64rem;
+        margin: 0 auto;
+        padding: clamp(1.25rem, 5vw, 4rem);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(2rem, 6vw, 3rem);
+        line-height: 1.1;
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        margin: 4rem 0 1.5rem;
+        font-size: 1.5rem;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-size: 1.2rem;
+      }
+      p {
+        max-width: 38rem;
+      }
+      h1 + p {
+        margin: 1rem 0;
+      }
+      a {
+        color: var(--link);
+      }
+      a:focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: 3px;
+      }
+      .demos {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+        gap: 2.5rem 2rem;
+      }
+      .demos article,
+      .libraries article {
+        display: grid;
+        align-content: start;
+        gap: 0.5rem;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      .links {
+        display: flex;
+        gap: 1.25rem;
+      }
+      .tools {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .libraries article {
+        padding: 1.5rem 0;
+        border-top: 1px solid var(--line);
+      }
+      @media (min-width: 44rem) {
+        .libraries article {
+          grid-template-columns: 11rem 1fr;
+          column-gap: 2rem;
+        }
+        .libraries article > :not(h3) {
+          grid-column: 2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>renfengyi19</h1>
+      <p>
+        Small, complete projects in backend, distributed systems and full-stack development. Each
+        README explains the design, how it is tested, and what it does not do.
+      </p>
+      <p><a href="https://github.com/renfengyi19">GitHub profile</a></p>
+
+      <h2>Full-stack, with live demos</h2>
+      <div class="demos">
+        <article>
+          <a href="/syncboard/" aria-label="Open the syncboard demo">
+            <img
+              src="syncboard.png"
+              width="1200"
+              height="750"
+              alt="Two task boards side by side, each with its own online switch"
+            />
+          </a>
+          <h3>syncboard</h3>
+          <p>
+            A collaborative task board that works offline. People can edit while disconnected, and
+            their changes merge when they return.
+          </p>
+          <p class="tools">TypeScript, React, WebSockets, SQLite</p>
+          <p class="links">
+            <a href="/syncboard/">Live demo</a>
+            <a href="https://github.com/renfengyi19/syncboard">Source</a>
+          </p>
+        </article>
+        <article>
+          <a href="/flagdeck/" aria-label="Open the flagdeck demo">
+            <img
+              src="flagdeck.png"
+              width="1200"
+              height="750"
+              alt="A feature flag editor showing which of 100 sample users get the feature"
+            />
+          </a>
+          <h3>flagdeck</h3>
+          <p>
+            A feature-flag service with targeting rules, gradual rollouts, a change history, and
+            protection against overwriting a colleague’s edit.
+          </p>
+          <p class="tools">TypeScript, React, REST, SQLite</p>
+          <p class="links">
+            <a href="/flagdeck/">Live demo</a>
+            <a href="https://github.com/renfengyi19/flagdeck">Source</a>
+          </p>
+        </article>
+      </div>
+
+      <h2>Backend and distributed systems</h2>
+      <div class="libraries">
+        <article>
+          <h3><a href="https://github.com/renfengyi19/raftsim">raftsim</a></h3>
+          <p>
+            The Raft consensus algorithm, tested in a simulator that crashes nodes, splits the
+            network and loses messages. Any failure can be replayed from its seed.
+          </p>
+          <p class="tools">Python</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/renfengyi19/logkv">logkv</a></h3>
+          <p>
+            A key-value store that recovers from crashes and detects corruption. Tested by cutting
+            its log at every byte.
+          </p>
+          <p class="tools">Python</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/renfengyi19/leasequeue">leasequeue</a></h3>
+          <p>
+            A background job queue that loses nothing when a worker dies, with retries and a list of
+            jobs that kept failing.
+          </p>
+          <p class="tools">Python, SQLite</p>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>
