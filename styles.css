@@ -99,6 +99,7 @@ h1 {
 }
 h1 span {
   display: inline-block;
+  white-space: pre; /* keeps the space, which is a letter of its own here */
 }
 .cluster {
   display: grid;
