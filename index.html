@@ -27,6 +27,7 @@
       <div class="top-links">
         <a href="#demos">Demos</a>
         <a href="#systems">Systems</a>
+        <a href="#crypto">Crypto</a>
         <a href="#fun">Fun</a>
         <a class="pill" href="https://github.com/renfengyi19">GitHub</a>
       </div>
@@ -45,8 +46,8 @@
           <a class="button" href="https://github.com/renfengyi19">GitHub profile</a>
         </p>
         <ul class="facts">
-          <li><b>6</b> projects</li>
-          <li><b>2</b> live demos</li>
+          <li><b>7</b> projects</li>
+          <li><b>3</b> live demos</li>
           <li><b>0</b> frameworks on this page</li>
         </ul>
       </div>
@@ -70,9 +71,10 @@
         <span>Raft consensus</span><span>CRDT sync</span><span>Crash recovery</span
         ><span>Leases and fencing tokens</span><span>Gradual rollouts</span
         ><span>Deterministic simulation</span><span>Checksums</span><span>Offline first</span
-        ><span>Raft consensus</span><span>CRDT sync</span><span>Crash recovery</span
+        ><span>RSA</span><span>Raft consensus</span><span>CRDT sync</span><span>Crash recovery</span
         ><span>Leases and fencing tokens</span><span>Gradual rollouts</span
-        ><span>Deterministic simulation</span><span>Checksums</span><span>Offline first</span>
+        ><span>Deterministic simulation</span><span>Checksums</span><span>Offline first</span
+        ><span>RSA</span>
       </div>
     </div>
 
@@ -199,8 +201,40 @@
         </div>
       </article>
 
-      <div class="section-head" id="fun">
+      <div class="section-head" id="crypto">
         <p class="number">03</p>
+        <h2>Cryptography, worked out by hand</h2>
+        <p>Real algorithms on numbers small enough to follow, with every step shown.</p>
+      </div>
+      <div class="demos">
+        <article class="card reveal">
+          <a class="shot" href="/rsa-by-hand/" aria-label="Open RSA by hand">
+            <span class="frame"
+              ><img
+                src="rsa-by-hand.png"
+                width="1200"
+                height="750"
+                alt="A grid of primes with 53 and 61 picked, above the first steps of the calculation"
+            /></span>
+          </a>
+          <h3>RSA by hand</h3>
+          <p>
+            Pick two primes and turn them into a key pair. Then encrypt a digit with it, and decrypt
+            it again.
+          </p>
+          <ul class="tools">
+            <li>JavaScript</li>
+            <li>Number theory</li>
+          </ul>
+          <p class="links">
+            <a href="/rsa-by-hand/">Try it</a>
+            <a href="https://github.com/renfengyi19/rsa-by-hand">Source</a>
+          </p>
+        </article>
+      </div>
+
+      <div class="section-head" id="fun">
+        <p class="number">04</p>
         <h2>Just for fun</h2>
       </div>
       <article class="card system feature reveal">
