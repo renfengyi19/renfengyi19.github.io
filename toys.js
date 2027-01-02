@@ -83,6 +83,7 @@ export function startQueue({ paused }) {
           worker.job = null;
         } else if (worker.elapsed >= LEASE_MS + REBOOT_MS) {
           worker.dead = false;
+          claim(worker); // render() expects every running worker to have a job
         }
       } else if (!worker.job || worker.elapsed >= WORK_MS) {
         claim(worker);
