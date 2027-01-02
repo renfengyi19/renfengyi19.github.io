@@ -12,6 +12,7 @@ Plain HTML, CSS and JavaScript, with no frameworks and no build step. GitHub Pag
 
 Motion is off by default for visitors who ask their system for less of it.
 
-To work on it, run `python3 -m http.server` here and open http://localhost:8000. The heading font is
+To work on it, run `python3 -m http.server` here and open http://localhost:8000. To check it, run `npm install`,
+then `npm test` and `npm run test:e2e`. The heading font is
 [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), under the
 [SIL Open Font License](fonts/LICENSE.txt).

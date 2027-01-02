@@ -17,7 +17,7 @@ const COLORS = {
 
 const electionTimeout = () => 2200 + Math.random() * 2200;
 
-class Cluster {
+export class Cluster {
   nodes = Array.from({ length: SIZE }, (_, id) => ({
     id,
     alive: true,
